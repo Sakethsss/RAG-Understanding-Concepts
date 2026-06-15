@@ -1,0 +1,15 @@
+# Advanced RAG Pipeline — dependencies
+#
+# Install with:   python -m pip install -r requirements.txt
+#
+# NOTE: llama-index is pinned to the old 0.9.x line because this script uses the
+# old single-package API (`from llama_index import ...`). The newer 0.10+ split
+# the package into llama-index-core + plugins and would break these imports.
+
+llama-index==0.9.48        # RAG framework (old single-package API)
+trulens-eval               # evaluation / RAG-Triad scoring (optional; auto-skipped if incompatible)
+openai                     # SDK used to talk to Groq's OpenAI-compatible endpoint
+python-dotenv              # loads GROQ_API_KEY from the .env file
+pypdf                      # PDF reader used by SimpleDirectoryReader
+torch                      # runs the local embedding + reranker models
+sentence-transformers      # local models: bge-small (embed) + bge-reranker (rerank)
